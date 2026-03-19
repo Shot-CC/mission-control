@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Control</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --panel: #11131a;
+      --border: rgba(255,255,255,0.08);
+      --text: #f5f7fb;
+      --muted: #98a2b3;
+      --accent: #7c3aed;
+      --accent-2: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124,58,237,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(34,197,94,0.12), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .status {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      font-size: 14px;
+      color: #c7f9cc;
+    }
+
+    .hero {
+      border: 1px solid var(--border);
+      background: rgba(17,19,26,0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 44px;
+      line-height: 1;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      grid-column: span 4;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 22px;
+      padding: 22px;
+      min-height: 180px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+
+    .card.large {
+      grid-column: span 8;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .metric {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(124,58,237,0.14);
+      color: #d8b4fe;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .card, .card.large { grid-column: span 12; }
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Mission Control</div>
+      <div class="status">● System online</div>
+    </div>
+
+    <section class="hero">
+      <h1>OpenClaw Mission Control</h1>
+      <p>
+        A visual command center for agents, tasks, projects, and automation.
+        This is the first hosted website version so you can see and shape the interface
+        before rebuilding it locally with real OpenClaw data.
+      </p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Active Agents</h2>
+        <div class="metric">4</div>
+        <div class="muted">Barry, Scout, Builder, Watchtower</div>
+      </div>
+
+      <div class="card">
+        <h2>Running Tasks</h2>
+        <div class="metric">12</div>
+        <div class="muted">Monitoring, drafting, research, trend scanning</div>
+      </div>
+
+      <div class="card">
+        <h2>Alerts</h2>
+        <div class="metric">2</div>
+        <div class="muted">One stalled workflow and one approval needed</div>
+      </div>
+
+      <div class="card large">
+        <h2>Mission Queue</h2>
+        <div class="list">
+          <div class="item">
+            <span>Build Mission Control homepage</span>
+            <span class="pill">In Progress</span>
+          </div>
+          <div class="item">
+            <span>Create agent overview cards</span>
+            <span class="pill">Queued</span>
+          </div>
+          <div class="item">
+            <span>Add task board and calendar</span>
+            <span class="pill">Next</span>
+          </div>
+          <div class="item">
+            <span>Connect local JSON snapshot</span>
+            <span class="pill">Later</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Primary Objective</h2>
+        <div class="muted">
+          Build a beautiful hosted dashboard first, then recreate it locally for OpenClaw.
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
